@@ -81,3 +81,16 @@ if (wm) {
     wm.addEventListener('pointerleave', () => letters.forEach((s) => s.style.setProperty('--lift', 0)));
   }
 }
+
+// skill demo player
+(() => {
+  const dlg = document.getElementById('demo-modal'); if (!dlg) return;
+  const vid = dlg.querySelector('video');
+  const close = () => { vid.pause(); vid.removeAttribute('src'); vid.load(); if (dlg.open) dlg.close(); };
+  document.querySelectorAll('.demo-btn').forEach((b) => b.addEventListener('click', () => {
+    vid.src = b.dataset.demo; dlg.showModal(); vid.play().catch(() => {});
+  }));
+  dlg.querySelector('.demo-modal__close').addEventListener('click', close);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', () => { vid.pause(); });
+})();

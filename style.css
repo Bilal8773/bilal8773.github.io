@@ -401,3 +401,32 @@ button { font: inherit; color: inherit; }
 .poster--photo::after { height: 28%; }
 .sk-label { color: var(--night); display: flex; align-items: center; gap: 8px; }
 .sk-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--clay); }
+
+/* skills store v10: demo button + layered thumbnail-kit poster */
+.demo-btn { position: absolute; z-index: 4; right: 12px; top: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 6px; border: 0; border-radius: 999px;
+  background: rgb(18 21 48 / .82); backdrop-filter: blur(8px); color: var(--cream); font: 700 14px/1 var(--text); cursor: pointer; transition: transform .25s var(--ease), background .25s; }
+.demo-btn__icon { width: 30px; height: 30px; border-radius: 50%; background: var(--clay); position: relative; flex: none; }
+.demo-btn__icon::after { content: ""; position: absolute; left: 11px; top: 8px; border-left: 11px solid var(--night); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.demo-btn:hover { transform: translateY(-2px); background: rgb(18 21 48 / .96); }
+.demo-btn:active { transform: translateY(0) scale(.96); }
+.demo-btn:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+.card:hover .poster > .demo-btn { scale: 1; }
+.demo-modal { border: 0; padding: 0; background: transparent; max-width: min(92vw, 400px); width: 100%; overflow: visible; }
+.demo-modal::backdrop { background: rgb(8 10 24 / .86); backdrop-filter: blur(4px); }
+.demo-modal video { display: block; width: 100%; max-height: 82vh; aspect-ratio: 9 / 16; border-radius: 18px; background: #000; object-fit: contain; }
+.demo-modal__close { position: absolute; top: -54px; right: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--cream); color: var(--night); font: 700 26px/1 var(--text); cursor: pointer; }
+
+.poster--kit { background: radial-gradient(ellipse 80% 70% at 50% 80%, rgb(40 52 110 / .9), transparent 70%), var(--night); }
+.poster--kit::after { display: none; }
+.kit__word { position: absolute; z-index: 0; left: 0; right: 0; top: 13%; text-align: center; font: 400 clamp(90px, 11vw, 170px)/1 var(--display); letter-spacing: .01em; color: var(--cream); pointer-events: none; }
+.poster--kit .kit__t { position: absolute; inset: auto; height: auto; object-fit: cover; aspect-ratio: 16 / 9; border-radius: 10px; box-shadow: 0 18px 40px rgb(0 0 0 / .55);
+  transition: transform .55s var(--ease), top .55s var(--ease), left .55s var(--ease), width .55s var(--ease); }
+.poster--kit .kit__t--a { z-index: 1; width: 36%; left: 3%; top: 52%; transform: rotate(7deg); }
+.poster--kit .kit__t--b { z-index: 1; width: 36%; left: 61%; top: 52%; transform: rotate(-7deg); }
+.poster--kit .kit__t--c { z-index: 2; width: 46%; left: 27%; top: 57%; transform: none; }
+.card:hover .poster--kit > .kit__t { scale: 1; }
+.card:hover .poster--kit .kit__t--a, .poster--kit:focus-within .kit__t--a { z-index: 3; top: 33%; left: 2%; transform: rotate(-3deg) scale(1.04); }
+.card:hover .poster--kit .kit__t--b, .poster--kit:focus-within .kit__t--b { z-index: 3; top: 33%; left: 62%; transform: rotate(3deg) scale(1.04); }
+.card:hover .poster--kit .kit__t--c { transform: translateY(6%); }
+@media (prefers-reduced-motion: reduce) { .poster--kit .kit__t { transition: none; } }
+.poster--photo .poster__tag { align-self: flex-start; }
