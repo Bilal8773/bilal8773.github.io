@@ -389,3 +389,13 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .tilt, .stage, .banner__tile, .wordmark--foot span { transform: none !important; translate: none !important; }
 }
+
+/* skills store (v8) */
+.sk-label { margin: 8px 0 16px; font: 700 13px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--clay); }
+.cards + .sk-label { margin-top: 48px; }
+.poster--photo { justify-content: flex-start; }
+.poster--photo img { object-position: 50% 50%; }
+.btn--soon { opacity: .55; cursor: default; pointer-events: none; }
+.cards--3 .poster--photo, .poster--photo { min-height: 0; aspect-ratio: 16 / 10; padding: 14px; }
+.poster--photo .poster__tag { padding: 7px 12px; border-radius: 999px; background: rgb(18 21 48 / .78); backdrop-filter: blur(6px); }
+.poster--photo::after { height: 28%; }
