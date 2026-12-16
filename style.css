@@ -399,3 +399,5 @@ button { font: inherit; color: inherit; }
 .cards--3 .poster--photo, .poster--photo { min-height: 0; aspect-ratio: 16 / 10; padding: 14px; }
 .poster--photo .poster__tag { padding: 7px 12px; border-radius: 999px; background: rgb(18 21 48 / .78); backdrop-filter: blur(6px); }
 .poster--photo::after { height: 28%; }
+.sk-label { color: var(--night); display: flex; align-items: center; gap: 8px; }
+.sk-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--clay); }
